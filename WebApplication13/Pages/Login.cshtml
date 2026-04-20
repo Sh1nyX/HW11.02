@@ -1,0 +1,20 @@
+﻿@page
+@model WebApplication13.Pages.LoginModel
+
+<h2>Вхід</h2>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <label>Логін:</label>
+    <input name="Login" /><br />
+
+    <label>Пароль:</label>
+    <input name="Password" type="password" /><br />
+
+    <button type="submit">Увійти</button>
+</form>
+
+<a href="/Registration">Реєстрація</a>
+<br />
+<a href="/Index">Увійти як гість</a>

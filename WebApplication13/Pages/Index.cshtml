@@ -1,0 +1,30 @@
+﻿@page
+@model WebApplication13.Pages.IndexModel
+
+<h2>Гостьова книга</h2>
+
+@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    <form method="post">
+        <textarea name="Text" rows="4" cols="50"></textarea><br />
+        <button type="submit">Додати повідомлення</button>
+        <a href="/Logout">Вихід</a>
+    </form>
+}
+else
+{
+    <a href="/Login">Вхід у систему</a>
+    <span>|</span>
+    <a href="/Registration">Реєстрація</a>
+}
+
+<hr />
+
+@foreach (var msg in Model.Messages)
+{
+    <table border="1" style="margin-bottom: 10px;">
+        <tr><td><b>Автор:</b></td><td>@msg.User.Login</td></tr>
+        <tr><td><b>Текст:</b></td><td>@msg.Text</td></tr>
+        <tr><td><b>Дата:</b></td><td>@msg.DateTime</td></tr>
+    </table>
+}

@@ -1,0 +1,19 @@
+﻿@page
+@model WebApplication13.Pages.RegistrationModel
+
+<h2>Реєстрація</h2>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <label>Логін:</label>
+    <input name="Login" /><br />
+
+    <label>Пароль:</label>
+    <input name="Password" type="password" /><br />
+
+    <label>Підтвердження пароля:</label>
+    <input name="ConfirmPassword" type="password" /><br />
+
+    <button type="submit">Зареєструватися</button>
+</form>
